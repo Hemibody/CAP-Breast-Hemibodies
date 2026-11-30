@@ -40,13 +40,14 @@ Stages 01, 02, 03a, 03b, 03d and 05 were dirty at run time, mainly from saved no
 ## Environment
 
 - ALRA was installed from GitHub HEAD and is not version-pinned. fastRPCA was skipped (optional, needs Rtools).
-- R and Python package versions are recorded in each stage's provenance.
-- The Windows environment was not validated from a fresh install.
+- R and Python package versions are recorded in each stage's provenance. The environment files `environment.yml` and `environment_R.json` use these recorded versions.
+- The Windows environment was tested: the environment files install and the pipeline runs from them. Conda-managed packages (defaults and conda-forge) are not pinned in these files.
+- The `cap-rerun` environment had duplicate installs of four packages, one from pip and one from conda-forge, both made on 13 November 2026: ipykernel (7.3.0 and 7.4.0), IPython (9.16.1 and 9.18.1), tinycss2 (1.5.1 and 1.4.0) and argon2-cffi-bindings (26.2.0 and 26.1.0). The code loaded at run time matches the recorded versions (ipykernel 7.4.0, IPython 9.18.1, tinycss2 1.4.0, argon2-cffi-bindings 26.1.0). The argon2 version was verified by comparing file hashes against the installed `RECORD`. The other versions appear in `pip list`, `pip show` and `conda env export` because of stale package metadata, but they are not the code that ran.
 - A stale editable install pointed Python at an older checkout (CAP_PREVERSION). Runs used PYTHONPATH to override it. `.env` still contains an older CAP_RUN_ID.
 
 ## Data and outputs
 
-- The cohort file (config/cohort_release_2026-11-13.csv) is excluded from Git because it contains coded patient IDs, so the repository alone cannot regenerate stage 00.
+- The cohort file (config/cohort_release_2026-11-13.csv) is excluded from Git because it contains coded patient IDs. Stage 01 reads it; stage 00 does not. The repository alone therefore cannot regenerate stage 01. The file will be available on request through the Zenodo record once it is published.
 - Large outputs are in D:\CAP_Data. The output manifest in run_records/ was built before the notebook archive existed, so it covers the run folder only.
 - Stages 003a to 05 were rerun in this run after deleting earlier attempts. Those earlier attempts are not part of this record.
 - The notebooks as they were at the end of the run, with outputs and execution counts, are in D:\CAP_Data\runs\cap_preprocessing_20261120_210737\notebooks_with_outputs. Their SHA-256 checksums are in SHA256SUMS.csv, which is the reference for these files. Stages 03a, 03c, 04 and 05 match the recorded hash in the archive. The other archived notebooks reflect the state at archive time, after their documented post-run edits.

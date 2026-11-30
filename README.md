@@ -4,6 +4,18 @@ This repository contains the analysis notebooks and shared Python helpers for br
 
 Tumour-derived epithelium is defined by specimen origin. CNV-high status is a sensitivity definition, not a complete malignancy classifier. Antigen detection is based on raw UMI counts; ALRA values are used only for exploratory diagnostics. Protein abundance associations do not demonstrate molecular interaction or same-cell co-expression.
 
+## Reproducibility record
+
+This repository is the record of analysis run `cap_preprocessing_20261120_210737`, frozen at the commit tagged `freeze-cap_preprocessing_20261120_210737`.
+
+- [LIMITATIONS.md](LIMITATIONS.md) states what the record establishes and what it does not, including stages run interactively, post-run notebook edits, and the Papermill launch wrapper whose run-time version could not be recovered.
+- [run_records/](run_records/) contains the per-stage provenance, input checksums, notebook audit, and the output manifest.
+- [VALIDATION.md](VALIDATION.md) describes what has and has not been validated.
+
+## Data source
+
+The data come from Pal et al., *EMBO J* 2021 (DOI 10.15252/embj.2020107333). Processed scRNA-seq and bulk RNA-seq data from that study are available as GEO series GSE161529 (http://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE161529) and GSE161892 (http://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE161892). Raw data are available on request, subject to approval by the WEHI Data Access Committee (dataaccess@wehi.edu.au), to ensure patient confidentiality. The 43 included samples are a subset of GSE161529.
+
 ## Repository layout and data
 
 The repository root is this directory, identified by `pyproject.toml`. Keep large inputs and run outputs outside the Git repository under `CAP_DATA_ROOT`. The repository contains selected frozen reference files under `data/frozen/` and their checksum manifest under `data/manifests/`.
@@ -30,6 +42,10 @@ The proteomics directory must contain `Lee_MOESM2_ESM.csv`, `Lehmann.csv`, `mmc2
 
 Do not commit local `.env` files, raw data, or run outputs. Check that `.env` is ignored by Git before creating or committing local configuration; the standalone `.gitignore` must include that rule. The checked-in `.env.example` should contain placeholders only and should be kept aligned with the two supported settings above.
 
+## Cohort release file
+
+Stage 01 reads the cohort release file `config/cohort_release_2026-11-13.csv` (SHA-256 `89216b94205669fa84d700b483e7e2f3b1cefd91da0ba1af0be09a4b088c755c`). The file is not in this repository because it contains coded patient IDs. It will be available on request through the Zenodo record once it is published. Stage 00 does not read it.
+
 ## Environment and setup
 
 The reported Windows environment is named `cap-rerun`. From PowerShell, activate it, install this repository in editable mode, and register the notebook kernel:
@@ -43,7 +59,7 @@ python -m ipykernel install --user --name cap-rerun --display-name "Python (cap-
 
 Start Jupyter or the IDE from inside the repository directory so the path helper can locate `pyproject.toml`. Restart the notebook kernel after changing the package or environment.
 
-The checked-in `environment.yml` and `environment_R.json` record an Apple Silicon/macOS environment; they are not validated Windows lockfiles. The Windows R setup and current validation limits are described in [ENVIRONMENT.md](ENVIRONMENT.md). In particular, a fresh Windows installation and the complete R-dependent single-cell workflow have not yet been confirmed.
+[environment.yml](environment.yml) and [environment_R.json](environment_R.json) record the Python and R package versions of the frozen Windows run (Python 3.11.15, R 4.6.2). The Windows setup was tested. Conda-managed packages are not pinned. Validation status and open items are in [VALIDATION.md](VALIDATION.md).
 
 ## Notebook workflow
 
